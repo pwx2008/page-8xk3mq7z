@@ -1,3 +1,29 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞奇境</title><style>body{background:#0b1026;color:#f5e9c9;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}</style></head><body><div id="t">正在打开圣诞奇境…</div><script>
-(async()=>{const N=4;let s='';for(let i=0;i<N;i++){document.getElementById('t').textContent='正在打开圣诞奇境… '+(i+1)+'/'+N;const r=await fetch('c'+i+'.txt');if(!r.ok)throw new Error(r.status);s+=await r.text();}document.open();document.write(s);document.close();})().catch(e=>{document.getElementById('t').textContent='加载失败，请刷新重试';});
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞奇境</title><link rel="preconnect" href="https://jsd.onmicrosoft.cn"><link rel="preconnect" href="https://cdn.jsdelivr.net"><style>body{background:#0b1026;color:#f5e9c9;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}#t{line-height:1.8}button{margin-top:14px;padding:10px 22px;border:0;border-radius:999px;background:#f5e9c9;color:#0b1026;font-size:15px}</style></head><body><div id="t">正在打开圣诞奇境…</div><script>
+(async()=>{
+var N=4,done=0,el=document.getElementById('t');
+var bases=['https://jsd.onmicrosoft.cn/gh/pwx2008/page-8xk3mq7z@main/','https://cdn.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@main/','https://fastly.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@main/',''];
+function show(){el.textContent='正在打开圣诞奇境… '+done+'/'+N;}
+async function one(i){
+  var last=null;
+  for(var b=0;b<bases.length;b++){
+    try{
+      var c=new AbortController(),timer=setTimeout(function(){c.abort();},25000);
+      var r=await fetch(bases[b]+'c'+i+'.txt',{signal:c.signal});
+      clearTimeout(timer);
+      if(!r.ok)throw new Error(r.status);
+      var s=await r.text();
+      if(!s||s.length<1000000)throw new Error('short');
+      done++;show();return s;
+    }catch(e){last=e;}
+  }
+  throw last||new Error('load');
+}
+show();
+var parts=await Promise.all([0,1,2,3].map(one));
+var s=parts.join('');
+document.open();document.write(s);document.close();
+})().catch(function(){
+  var el=document.getElementById('t');
+  el.innerHTML='加载有点慢<br>请点下面再试一次<br><button onclick="location.reload()">重新打开</button>';
+});
 </script></body></html>
