@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞奇境</title><link rel="preconnect" href="https://jsd.onmicrosoft.cn"><link rel="preconnect" href="https://cdn.jsdelivr.net"><style>body{background:#0b1026;color:#f5e7c8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}button{background:#8a5a1e;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:15px}</style></head><body><div><p id="t">正在打开圣诞奇境… 0/8</p><p id="r" style="display:none"><button onclick="location.reload()">重新加载</button></p></div><script>
-var BASES=["https://jsd.onmicrosoft.cn/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/","https://cdn.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/","https://fastly.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/",""];
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞奇境</title><link rel="preconnect" href="https://testingcf.jsdelivr.net"><link rel="preconnect" href="https://gcore.jsdelivr.net"><style>body{background:#0b1026;color:#f5e7c8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}button{background:#8a5a1e;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:15px}</style></head><body><div><p id="t">正在打开圣诞奇境… 0/8</p><p id="r" style="display:none"><button onclick="location.reload()">重新加载</button></p></div><script>
+var BASES=["https://testingcf.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/","https://gcore.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/","https://jsd.onmicrosoft.cn/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/","https://cdn.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/","https://fastly.jsdelivr.net/gh/pwx2008/page-8xk3mq7z@71af8110bc32ce01739dbae345b339e30774a101/",""];
 var done=0;
 function get(i,bi){
-  if(bi>=BASES.length)return Promise.reject(new Error("chunk "+i));
-  var c=new AbortController();var to=setTimeout(function(){c.abort()},25000);
-  return fetch(BASES[bi]+"c"+i+".txt",{signal:c.signal}).then(function(r){
+  if(bi>=BASES.length*2)return Promise.reject(new Error("chunk "+i));
+  var c=new AbortController();var to=setTimeout(function(){c.abort()},45000);
+  return fetch(BASES[bi%BASES.length]+"c"+i+".txt",{signal:c.signal}).then(function(r){
     clearTimeout(to);
     if(!r.ok)throw new Error("http "+r.status);
     return r.text();
